@@ -1,177 +1,157 @@
-# Wachatra — CRM Template for WhatsApp
+# WhatsApp-CRM (Wachatra)
 
-> Self-hostable CRM template for WhatsApp® — shared inbox, contacts,
-> sales pipelines, broadcasts, and no-code automations. Fork it, brand
-> it, host it.
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-violet.svg)
+![CI](https://github.com/maajankiweb/WhatsApp-CRM/actions/workflows/ci.yml/badge.svg)
 
-<p align="center">
-  <a href="https://www.hostinger.com/web-apps-hosting">
-    <img src="./.github/assets/hostinger-deploy.png" alt="Ship your Node.js app in one click — Deploy to Hostinger" width="900">
-  </a>
-</p>
+## About
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-violet.svg)](./LICENSE)
-[![CI](https://github.com/maajankiweb/WhatsApp-CRM/actions/workflows/ci.yml/badge.svg)](https://github.com/maajankiweb/WhatsApp-CRM/actions/workflows/ci.yml)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
-[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e?logo=supabase)](https://supabase.com)
-[![Stars](https://img.shields.io/github/stars/maajankiweb/WhatsApp-CRM?style=social)](https://github.com/maajankiweb/WhatsApp-CRM/stargazers)
+WhatsApp-CRM — branded **Wachatra** in the code — is a self-hostable CRM
+template for WhatsApp. It is a full Next.js application, not a demo:
+shared team inbox, contacts, sales pipelines, template broadcasts,
+no-code automations and flows, an AI reply assistant, a public REST API
+and an MCP server, all backed by your own Supabase project.
 
-The marketing site and self-host docs live in a separate repo:
-[maajankiweb/MY-WhatsApp-CRM-MJ-site](https://github.com/maajankiweb/MY-WhatsApp-CRM-MJ-site)
-([wachatra.com](https://wachatra.com)). This repo is the product —
-clone or fork it to run your own CRM.
+It uses the **official WhatsApp Business Platform (Meta Cloud API)** —
+the code calls `graph.facebook.com` for sending messages, template sync
+and embedded signup — so you need your own Meta app and WhatsApp
+Business number. It is not an unofficial/QR-scraping client.
 
-## What you get out of the box
+Fork it, brand it, host it: your code, your database, your domain.
 
-- **Shared inbox** on the official WhatsApp Business API — multiple
-  agents working one number, per-conversation assignment, status, and
-  notes.
-- **Contacts + tags + custom fields**, CSV import, deduplication.
-- **Sales pipelines** (Kanban) with deals linked to conversations.
-- **Broadcasts** with Meta-approved templates, delivery + read
-  tracking, per-recipient variable substitution.
-- **No-code automations** — triggers on inbound messages, new
-  contacts, keywords, or schedule; conditional branches, waits,
-  tags, webhooks. Visual builder.
-- **AI reply assistant** — bring your own OpenAI or Anthropic key
-  (stored encrypted; no per-seat AI fee, your data stays yours).
-  One-click AI-drafted replies in the inbox, plus an optional
-  auto-reply bot with a per-conversation cap and clean human handoff.
-  Add a **knowledge base** (FAQs, policies, product docs) and it
-  answers from your own content — hybrid retrieval (Postgres full-text,
-  or semantic pgvector when an embeddings key is set).
-- **Real-time dashboard** — response times, daily volume, pipeline
-  value, cross-module activity feed.
-- **Team accounts** — invite teammates by link, role-based access
-  (owner / admin / agent / viewer), ownership transfer. Every install
-  is account-scoped, so one shared inbox can be staffed by a whole
-  team. Solo use stays single-user with zero setup.
-- **Account management** — email, password, avatar, global sign-out.
-- **Public REST API** (`/api/v1`) with scoped, revocable API keys —
-  build your own automations on top of your CRM. See
-  [docs/public-api.md](./docs/public-api.md).
-- **MCP server** — drive your CRM from Claude, Cursor, and other AI
-  assistants over the [Model Context Protocol](https://modelcontextprotocol.io).
-  Read-only by default, opt-in writes. See [docs/mcp.md](./docs/mcp.md)
-  (server in [`mcp-server/`](./mcp-server)).
-- **SaaS Split-Screen Authentication**: Redesigned **Login**, **Signup**, and **Forgot Password** pages featuring a desktop product showcase carousel, glassmorphic card overlays, custom inputs with animations, and OAuth/Google Sign-In integration.
-- **GST Billing & Invoices**: Create and send professional, GST-compliant invoices directly inside WhatsApp (PDF invoices, payment reminders, and receipts powered by InvoBill).
-- **School ERP Sync**: Pre-integrated with school management ERPs to broadcast fee alerts, student attendance reports, and exam results via automated templates.
-- **White-Label Reseller Portal**: Map custom agency domains (CNAME mapping), configure reseller SMTP servers, customize dashboard CSS themes, logos, and favicons, and sell subscription packages directly to your clients.
-- **Modern Styling & Typographic Balancing**: Powered by Tailwind CSS v4 with custom variable scaling (e.g. 22px typography mapping) for optimal visual aesthetics.
+## Highlights
 
-## Why fork this?
+- Official Meta Cloud API integration: webhooks, template sync, media,
+  reactions, broadcasts with delivery/read tracking
+- Multi-agent shared inbox with assignment, notes, quick replies and
+  presence, scoped per account with role-based access
+- No-code automations and visual flows (React Flow) with run logs
+- Bring-your-own-key AI assistant (OpenAI or Anthropic) with a
+  knowledge base and optional auto-reply with human handoff
+- Public REST API (`/api/v1`) with scoped API keys, plus an MCP server
+  in `mcp-server/` for AI assistants
+- India-focused extras in code: Razorpay billing/payments, clinic
+  appointments module, business enquiries, reseller accounts
+- 50 Supabase SQL migrations, Row Level Security, encrypted tokens
+  (AES-256-GCM), Vitest test suite and GitHub Actions CI
 
-This is a **template**, not a product. Forking means you get:
+## Features
 
-- **Full ownership** — your code, your Supabase project, your domain,
-  your data. No SaaS lock-in, no seat pricing, no trust dance.
-- **Full customisation** — add the fields your team needs, remove the
-  modules you don't, redesign anything. The stack is boring on
-  purpose (Next.js + Supabase + Tailwind) so the learning curve is
-  short.
-- **Zero ops to start** — [Hostinger](https://www.hostinger.com/web-apps-hosting)
-  Managed Node.js deploys a fork in a few clicks. No Docker, no
-  Kubernetes, no infra team needed.
-  ([See below ↓](#-deploy-on-hostinger-recommended))
-- **Real security primitives** — token encryption (AES-256-GCM), RLS
-  on every table, HMAC-verified webhooks, CSP, rate limiting, CI
-  typecheck/build on every PR.
+- **Inbox** — conversations on one WhatsApp number, assignment, status,
+  notes, quick replies, chat media, voice notes (Opus recorder)
+- **Contacts** — tags, custom fields, CSV import, phone deduplication
+- **Pipelines** — Kanban sales pipelines with deals linked to chats
+- **Broadcasts** — Meta-approved templates, per-recipient variables,
+  delivery/read status
+- **Automations & flows** — triggers on messages, keywords, new
+  contacts or schedule; conditions, waits, tags, webhooks; flow
+  templates and run history
+- **AI replies** — drafted replies and optional auto-reply, knowledge
+  base with full-text or pgvector semantic retrieval, usage tracking
+- **Team accounts** — invitations, owner/admin/agent/viewer roles,
+  ownership transfer, API keys, notifications
+- **Integrations** — Shopify and WooCommerce webhooks, Razorpay
+  subscriptions and payment requests, website chat widget
+  (`public/js/widget.js`)
+- **Vertical modules** — clinic/doctors/appointments and business
+  profile/enquiries, reseller client management
+- **Landing pages** — marketing, pricing, features and policy pages
+  under `src/app/(landing)`, with `next-intl` i18n scaffolding
 
-Not a framework. Not an SDK. A concrete, working CRM you can stand up
-in an afternoon and make yours.
+## Tech Stack
 
-## Quick start
+| Layer | Technology |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4, shadcn/Base UI, Lucide icons |
+| Data & auth | Supabase (Postgres, Auth, Storage, RLS) |
+| WhatsApp | Meta Cloud API (official WhatsApp Business API) |
+| Payments | Razorpay |
+| Charts / flows | Recharts, React Flow (`@xyflow/react`), dnd-kit |
+| Testing | Vitest; ESLint + Prettier; GitHub Actions CI |
+| Extras | MCP server (TypeScript, in `mcp-server/`) |
+
+## Project Structure
+
+```text
+WhatsApp-CRM/
+├── src/app/
+│   ├── (auth)/        # Login, signup, forgot password
+│   ├── (dashboard)/   # Inbox, contacts, pipelines, broadcasts,
+│   │                  # automations, flows, clinic, business, settings
+│   ├── (landing)/     # Marketing and policy pages
+│   └── api/           # WhatsApp, AI, billing, integrations, v1 API…
+├── src/components/    # UI components
+├── src/lib/           # WhatsApp client, crypto, rate limiting, AI…
+├── supabase/migrations/  # 50 SQL migrations
+├── mcp-server/        # Model Context Protocol server
+├── docs/              # Architecture, public API, MCP, roadmap
+└── .env.local.example
+```
+
+## Getting Started
+
+Prerequisites: Node.js 20+, a Supabase project, and a Meta app with
+WhatsApp Business API access.
 
 ```bash
-# Fork on GitHub first: https://github.com/maajankiweb/WhatsApp-CRM → Fork
-git clone https://github.com/<your-username>/WhatsApp-CRM.git
+git clone https://github.com/maajankiweb/WhatsApp-CRM.git
 cd WhatsApp-CRM
 npm install
-cp .env.local.example .env.local   # fill in Supabase + Meta creds
+cp .env.local.example .env.local   # fill in Supabase + Meta values
 npm run dev
 ```
 
-Open <http://localhost:3000>. You'll be redirected to `/login` (or
-`/dashboard` if already signed in).
+Apply the SQL files in `supabase/migrations/` to your Supabase project
+(in order), then open <http://localhost:3000>.
 
-## 🚀 Deploy on Hostinger (recommended)
+### Environment variables
 
-<p align="center">
-  <a href="https://www.hostinger.com/web-apps-hosting">
-    <img src="./.github/assets/hostinger-deploy.png" alt="Ship your Node.js app in one click — Deploy to Hostinger" width="1000">
-  </a>
-</p>
-<p align="center">
-  <a href="https://wachatra.com/docs/deployment-hostinger">
-    <img src="https://img.shields.io/badge/Step--by--step_guide-wachatra.com%2Fdocs-111?style=for-the-badge" alt="Step-by-step guide" height="44">
-  </a>
-</p>
+From `.env.local.example` (names only — never commit real values):
 
-**Wachatra is built to run on [Hostinger](https://www.hostinger.com/web-apps-hosting).**
-It's the path we test, document, and recommend — and the fastest way
-to get a production-grade CRM live without owning a VPS or a
-Kubernetes cluster.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ENCRYPTION_KEY=
+META_APP_SECRET=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_APP_LOCALE=
+```
 
-### Why Hostinger?
+The MCP server has its own `mcp-server/.env.example`
+(`WACRM_BASE_URL`, `WACRM_API_KEY`).
 
-| | |
-|---|---|
-| **One-click Git deploy** | Connect your fork, push to `main`, Hostinger builds and ships it. No SSH, no Docker, no CI to wire up — this repo's own `main` deploys this way. |
-| **Managed Node.js** | Next.js 16 (App Router, server actions, ISR) runs out of the box on [Premium, Business, and Cloud](https://www.hostinger.com/web-apps-hosting) shared plans. You don't manage Node versions, processes, or reverse proxies. |
-| **Free SSL + free domain** | Automatic Let's Encrypt on your custom domain (or a free one included with annual plans). HTTPS is on by default — required for the WhatsApp Business webhook. |
-| **Global CDN + LiteSpeed** | Static assets cached at the edge, dynamic routes served from LiteSpeed. Snappy dashboards out of the box, no Cloudflare setup required. |
-| **Env vars + logs in hPanel** | Set `SUPABASE_*`, `WHATSAPP_*`, and `ENCRYPTION_KEY` from the panel — no `.env` on the server. Live application logs in the same UI. |
-| **DDoS protection + daily backups** | Built-in, no add-ons. The webhook endpoint is a public target — having protection at the edge matters. |
-| **Cheaper than a VPS** | Plans start at a few dollars a month — order-of-magnitude less than a comparable managed Node.js host, and you don't pay extra for the database (that's Supabase). |
-| **24/7 human support** | Live chat support in 20+ languages — useful when your CRM is the thing your team relies on to talk to customers. |
+Useful scripts: `npm run build`, `npm start`, `npm run lint`,
+`npm run typecheck`, `npm test`.
 
-### The 60-second version
+## Deployment
 
-1. **Fork** this repo on GitHub.
-2. In **hPanel → Websites → Create**, pick **Node.js** and connect
-   your fork.
-3. Paste your Supabase + Meta env vars into hPanel.
-4. Push to `main`. Hostinger builds and serves it. Done.
-
-Full walkthrough with screenshots:
-**[wachatra.com/docs/deployment-hostinger](https://wachatra.com/docs/deployment-hostinger)**.
-
-> _Note: Wachatra is MIT-licensed and runs anywhere Node.js does
-> (Vercel, Railway, your own VPS). Hostinger is recommended, not
-> required._
-
-## Documentation
-
-Full self-host documentation — Supabase migrations, WhatsApp Business
-API config, and production deploy — lives at
-**[wachatra.com/docs](https://wachatra.com/docs)**
-(source: [maajankiweb/MY-WhatsApp-CRM-MJ-site](https://github.com/maajankiweb/MY-WhatsApp-CRM-MJ-site)).
-
-Key pages:
-- [Getting started](https://wachatra.com/docs/getting-started)
-- [Supabase setup](https://wachatra.com/docs/supabase-setup)
-- [WhatsApp setup](https://wachatra.com/docs/whatsapp-setup)
-- [Environment variables](https://wachatra.com/docs/environment-variables)
-- [Deploy on Hostinger](https://wachatra.com/docs/deployment-hostinger)
-- [Architecture](https://wachatra.com/docs/architecture)
-- [Troubleshooting](https://wachatra.com/docs/troubleshooting)
-
-## Stack
-
-- **App** — Next.js 16 (App Router), React 19, TypeScript, Tailwind v4.
-- **Data** — Supabase (Postgres + Auth + Storage + RLS).
-- **WhatsApp** — Meta Cloud API (official WhatsApp Business API).
+The repository documents deployment on Hostinger Managed Node.js
+(fork → connect in hPanel → set env vars → push to `main`), and it runs
+anywhere Node.js 20+ does. HTTPS is required for the WhatsApp webhook.
+No live demo URL is claimed here; self-hosting is the intended path.
 
 ## Contributing
 
-This is a template, not a collaborative product — the expected flow is
-fork → customise → deploy, **not** upstream contribution. Bug reports
-and security issues are welcome; feature PRs often belong in your fork
-rather than here. Details in
-[`CONTRIBUTING.md`](./CONTRIBUTING.md) and
-[`.github/SECURITY.md`](./.github/SECURITY.md).
+This is a template: the expected flow is fork → customise → deploy.
+Bug reports and security issues are welcome upstream; feature work
+usually belongs in your fork. See `CONTRIBUTING.md` and
+`.github/SECURITY.md`.
 
-## License
+## Disclaimer
 
-[MIT](./LICENSE). Fork it, brand it, host it.
+WhatsApp is a trademark of Meta Platforms, Inc. This project is not
+affiliated with or endorsed by Meta. You are responsible for your own
+Meta app, WhatsApp Business account, message-template approvals,
+messaging costs and compliance with WhatsApp's commerce and messaging
+policies. Provided under the MIT License, without warranty.
+
+## Author
+
+Built by **MaaJanki Web Tech** — [maajankiwebtech.com](https://maajankiwebtech.com)
+· GitHub: [@maajankiweb](https://github.com/maajankiweb)
